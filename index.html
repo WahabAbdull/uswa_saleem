@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uswa Saleem | Portfolio Dashboard</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABhGlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw0AcxV9TpSpVByuIOGSoThZERRy1CkWoEGqFVh1MLv2CJg1Jiouj4Fpw8GOx6uDirKuDqyAIfoA4OzgpukiJ/0sKLWI8OO7Hu3uPu3eA0CgyzeqKAZpum6lEXMxkV8XOV3XwDPH7niFislvxKYpmf6YfJeYxDNjJOMom4wdWeQ+YrDtp+Lpxg1WZryzblzfi6K0SI0Xic384VzWR1kueJ44w6YrH8xYU3C54qOhq5Cui0xLHic3MGDZZPibgZH7V0i3WKGrSRhU+Mt0+i4YORDxZFM1QiJ8ROzlA8hgKrroqxMvMkrKMPB7+7E6i7UuSVDYIVYx4bZ83A54lXTS6piiUH+P40c1i73NfITw0ZMPAmo9ntgYp7ZubG4z2ePn2DgkWfLFzD5D3jUhomzXAyLXg/o2/MLA76l+vS/g6q8t3g9tfozQ0wcqWHRwR0AsF63fP8O7a9Q+MeQfjK3tLk3sAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfnCgkTDiUnabg5AAAAGXRFWHRDb21tZW50AAGMhIQAAAAAAAB4nADsZgX1AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDIzLTEwLTA5VDE0OjE0OjA0KzAwOjAwnQx5UgAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyMy0xMC0wOVQxNDoxNDowNCswMDowMO2fy6wAAABcSURBVHja7cExAQAAAMKg9U9tCF8gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4GgAAQUAAQqjwOIAAAAASUVORK5CYII=">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        glass: {
+                            light: 'rgba(255, 255, 255, 0.7)',
+                            dark: 'rgba(15, 23, 42, 0.7)',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-8 light">
+
+    <main class="glass-panel w-full max-w-7xl min-h-[90vh] p-4 sm:p-6 md:p-8 flex flex-col relative overflow-hidden animate-pop" style="animation-delay: 0.1s;">
+        
+        <!-- Animated Background Blobs -->
+        <div class="absolute top-0 right-0 w-32 h-32 md:w-64 md:h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute bottom-0 left-0 w-32 h-32 md:w-64 md:h-64 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-6 md:mb-10 z-10 gap-4">
+            <div class="text-xl sm:text-2xl font-bold tracking-tighter flex items-center gap-2" style="color: var(--text-primary)">
+                <i class="fa-solid fa-layer-group text-cyan-600"></i> USWA<span class="text-cyan-600">.</span>PORTFOLIO
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full sm:w-auto">
+                <!-- Navigation -->
+                <nav class="w-full sm:w-auto">
+                    <ul class="flex flex-wrap justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold" style="color: var(--text-secondary)">
+                        <li class="nav-item active cursor-pointer" onclick="scrollToSection('profile')">Profile</li>
+                        <li class="nav-item cursor-pointer" onclick="scrollToSection('education')">Education</li>
+                        <li class="nav-item cursor-pointer" onclick="scrollToSection('skills')">Skills</li>
+                        <li class="nav-item cursor-pointer" onclick="scrollToSection('contact')">Contact</li>
+                    </ul>
+                </nav>
+                
+                <!-- Enhanced Dark Mode Toggle Button -->
+                <button class="theme-toggle-btn" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+                    <span class="theme-toggle-label">
+                        <i class="fa-solid fa-sun light-icon"></i>
+                        <i class="fa-solid fa-moon dark-icon"></i>
+                    </span>
+                </button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 flex-grow z-10 h-full">
+
+            <!-- Profile Section -->
+            <section id="profile" class="col-span-1 lg:col-span-4 flex flex-col gap-4 sm:gap-6 animate-pop" style="animation-delay: 0.2s;">
+                
+                <div class="p-4 sm:p-6 rounded-3xl shadow-lg border h-full relative overflow-hidden group glow-border" 
+                     style="background: var(--glass-bg); border-color: var(--glass-border);">
+                    <div class="absolute top-0 left-0 w-full h-20 sm:h-24 bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                    
+                    <div class="relative mt-6 sm:mt-8 mb-3 sm:mb-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-xl overflow-hidden brightness-adjust mx-auto">
+                        <img src="https://ui-avatars.com/api/?name=Uswa+Saleem&background=0ea5e9&color=fff&size=256" alt="Uswa Saleem" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <h1 class="text-xl sm:text-2xl font-bold text-center" style="color: var(--text-primary)">Uswa Saleem</h1>
+                    <p class="text-cyan-600 font-medium mb-3 sm:mb-4 text-center text-sm sm:text-base">BS Zoology Graduate</p>
+                    
+                    <div class="w-full border-t my-3 sm:my-4" style="border-color: var(--glass-border)"></div>
+                    
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 w-full text-left text-xs sm:text-sm">
+                        <div>
+                            <p class="text-xs uppercase font-bold" style="color: var(--text-secondary)">DOB</p>
+                            <p class="font-semibold" style="color: var(--text-primary)">6-May-2005</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase font-bold" style="color: var(--text-secondary)">Status</p>
+                            <p class="font-semibold" style="color: var(--text-primary)">Married</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase font-bold" style="color: var(--text-secondary)">Nationality</p>
+                            <p class="font-semibold" style="color: var(--text-primary)">Pakistani</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase font-bold" style="color: var(--text-secondary)">Religion</p>
+                            <p class="font-semibold" style="color: var(--text-primary)">Islam</p>
+                        </div>
+                    </div>
+
+                    <!-- Father Name and Hire Me Button -->
+                    <div class="mt-4 sm:mt-auto pt-4 sm:pt-6 w-full space-y-3">
+                        <div class="text-center pb-2" style="border-bottom: 1px solid var(--glass-border)">
+                            <p class="text-xs uppercase font-bold mb-1" style="color: var(--text-secondary)">Father Name</p>
+                            <p class="font-bold text-sm sm:text-base" style="color: var(--text-primary)">Abdul Saleem</p>
+                        </div>
+                        
+                        <a href="https://wa.me/+923347156014" target="_blank" class="btn-liquid block w-full py-2.5 sm:py-3 rounded-xl font-bold shadow-sm border text-center cursor-pointer text-sm sm:text-base"
+                           style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary)">
+                            <i class="fa-brands fa-whatsapp mr-2"></i> Hire Me
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Content Section -->
+            <div class="col-span-1 lg:col-span-8 flex flex-col gap-4 sm:gap-6">
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 animate-pop" style="animation-delay: 0.3s;">
+                    <div class="glass-panel p-3 sm:p-4 text-center">
+                        <i class="fa-solid fa-graduation-cap text-xl sm:text-2xl text-cyan-500 mb-1 sm:mb-2"></i>
+                        <p class="text-xs" style="color: var(--text-secondary)">Education</p>
+                        <p class="font-bold text-sm sm:text-base" style="color: var(--text-primary)">Bachelors</p>
+                    </div>
+                    <div class="glass-panel p-3 sm:p-4 text-center">
+                        <i class="fa-solid fa-star text-xl sm:text-2xl text-yellow-500 mb-1 sm:mb-2"></i>
+                        <p class="text-xs" style="color: var(--text-secondary)">Latest GPA</p>
+                        <p class="font-bold text-sm sm:text-base" style="color: var(--text-primary)">3.73</p>
+                    </div>
+                    <div class="glass-panel p-3 sm:p-4 text-center">
+                        <i class="fa-solid fa-location-dot text-xl sm:text-2xl text-red-400 mb-1 sm:mb-2"></i>
+                        <p class="text-xs" style="color: var(--text-secondary)">Domicile</p>
+                        <p class="font-bold text-sm sm:text-base" style="color: var(--text-primary)">DI Khan</p>
+                    </div>
+                    <div class="glass-panel p-3 sm:p-4 text-center">
+                        <i class="fa-solid fa-id-card text-xl sm:text-2xl text-purple-500 mb-1 sm:mb-2"></i>
+                        <p class="text-xs" style="color: var(--text-secondary)">ID Status</p>
+                        <p class="font-bold text-sm sm:text-base" style="color: var(--text-primary)">Verified</p>
+                    </div>
+                </div>
+
+                <!-- Education Section -->
+                <section id="education" class="glass-panel p-4 sm:p-6 md:p-8 animate-pop" style="animation-delay: 0.4s;">
+                    <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2" style="color: var(--text-primary)">
+                        <i class="fa-solid fa-book-open text-cyan-600"></i> Academic History
+                    </h2>
+                    
+                    <div class="overflow-x-auto -mx-4 sm:mx-0">
+                        <div class="inline-block min-w-full align-middle px-4 sm:px-0">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-xs uppercase tracking-wider border-b" style="color: var(--text-secondary); border-color: var(--glass-border)">
+                                        <th class="pb-3 pl-2 min-w-[120px]">Degree</th>
+                                        <th class="pb-3 min-w-[60px]">Year</th>
+                                        <th class="pb-3 min-w-[150px] hidden sm:table-cell">Institute</th>
+                                        <th class="pb-3 text-right min-w-[80px]">Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-xs sm:text-sm">
+                                    <tr class="hover:bg-white/10 transition-colors group border-b sm:border-0" style="border-color: var(--glass-border)">
+                                        <td class="py-3 sm:py-4 pl-2 font-bold" style="color: var(--text-primary)">
+                                            <div>BS Zoology</div>
+                                            <span class="block text-xs font-normal" style="color: var(--text-secondary)">Bachelor of Science</span>
+                                        </td>
+                                        <td class="py-3 sm:py-4 font-medium" style="color: var(--text-primary)">2024</td>
+                                        <td class="py-3 sm:py-4 hidden sm:table-cell" style="color: var(--text-secondary)">Govt. Girls College Degree 2 D.I.Khan</td>
+                                        <td class="py-3 sm:py-4 text-right">
+                                            <span class="bg-cyan-100 text-cyan-700 px-2 sm:px-3 py-1 rounded-full font-bold text-xs group-hover:bg-cyan-600 group-hover:text-white transition-colors whitespace-nowrap">GPA 3.73</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-white/10 transition-colors group border-b sm:border-0" style="border-color: var(--glass-border)">
+                                        <td class="py-3 sm:py-4 pl-2 font-bold" style="color: var(--text-primary)">
+                                            <div>F.Sc</div>
+                                            <span class="block text-xs font-normal" style="color: var(--text-secondary)">Pre-Medical</span>
+                                        </td>
+                                        <td class="py-3 sm:py-4 font-medium" style="color: var(--text-primary)">2019</td>
+                                        <td class="py-3 sm:py-4 hidden sm:table-cell" style="color: var(--text-secondary)">Khyber Grammar School</td>
+                                        <td class="py-3 sm:py-4 text-right">
+                                            <span class="bg-slate-100 text-slate-600 px-2 sm:px-3 py-1 rounded-full font-bold text-xs group-hover:bg-slate-600 group-hover:text-white transition-colors whitespace-nowrap">873/1100</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-white/10 transition-colors group">
+                                        <td class="py-3 sm:py-4 pl-2 font-bold" style="color: var(--text-primary)">
+                                            <div>Matric</div>
+                                            <span class="block text-xs font-normal" style="color: var(--text-secondary)">Science Group</span>
+                                        </td>
+                                        <td class="py-3 sm:py-4 font-medium" style="color: var(--text-primary)">2017</td>
+                                        <td class="py-3 sm:py-4 hidden sm:table-cell" style="color: var(--text-secondary)">Khyber Grammar School</td>
+                                        <td class="py-3 sm:py-4 text-right">
+                                            <span class="bg-slate-100 text-slate-600 px-2 sm:px-3 py-1 rounded-full font-bold text-xs group-hover:bg-slate-600 group-hover:text-white transition-colors whitespace-nowrap">806/1100</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills and Contact Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    
+                    <!-- Skills Section -->
+                    <section id="skills" class="glass-panel p-4 sm:p-6 md:p-8 animate-pop" style="animation-delay: 0.5s;">
+                        <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2" style="color: var(--text-primary)">
+                            <i class="fa-solid fa-bolt text-yellow-500"></i> Skills & Tools
+                        </h2>
+                        <div class="flex flex-wrap gap-2 sm:gap-3">
+                            <span class="px-3 sm:px-4 py-2 border rounded-xl shadow-sm font-medium hover:scale-105 transition-transform cursor-default text-xs sm:text-sm"
+                                  style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary)">
+                                <i class="fa-solid fa-pencil text-purple-500 mr-1 sm:mr-2"></i> Drawing
+                            </span>
+                            <span class="px-3 sm:px-4 py-2 border rounded-xl shadow-sm font-medium hover:scale-105 transition-transform cursor-default text-xs sm:text-sm"
+                                  style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary)">
+                                <i class="fa-brands fa-microsoft text-blue-500 mr-1 sm:mr-2"></i> MS Word
+                            </span>
+                            <span class="px-3 sm:px-4 py-2 border rounded-xl shadow-sm font-medium hover:scale-105 transition-transform cursor-default text-xs sm:text-sm"
+                                  style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary)">
+                                <i class="fa-solid fa-file-excel text-green-600 mr-1 sm:mr-2"></i> MS Excel
+                            </span>
+                            <span class="px-3 sm:px-4 py-2 border rounded-xl shadow-sm font-medium hover:scale-105 transition-transform cursor-default text-xs sm:text-sm"
+                                  style="background: var(--glass-bg); border-color: var(--glass-border); color: var(--text-primary)">
+                                <i class="fa-solid fa-flask text-cyan-500 mr-1 sm:mr-2"></i> Lab Techniques
+                            </span>
+                        </div>
+                    </section>
+
+                    <!-- Contact Section -->
+                    <section id="contact" class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-4 sm:p-6 md:p-8 rounded-3xl shadow-xl animate-pop relative overflow-hidden" style="animation-delay: 0.6s;">
+                        <div class="absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 bg-cyan-500 rounded-full filter blur-3xl opacity-20"></div>
+                        
+                        <h2 class="text-lg sm:text-xl font-bold mb-1 sm:mb-2">Contact Me</h2>
+                        <p class="text-slate-400 text-xs sm:text-sm mb-4 sm:mb-6">Available for opportunities.</p>
+                        
+                        <div class="space-y-2 sm:space-y-3">
+                            <a href="tel:03347156014" class="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+                                <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <span class="text-xs sm:text-sm font-medium hover-underline-animation">0334-7156014</span>
+                            </a>
+                            <a href="mailto:uswasaleem444@gmail.com" class="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group">
+                                <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <span class="text-xs sm:text-sm font-medium hover-underline-animation truncate">uswasaleem444@gmail.com</span>
+                            </a>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-6 sm:mt-8 text-center z-10">
+            <div class="text-xs" style="color: var(--text-secondary)">
+                <p>&copy; 2024 Uswa Saleem. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
